@@ -1,11 +1,7 @@
-<<<<<<< HEAD
-from main import BooksCollector
-=======
 import pytest
 
 
 from books import BooksCollector
->>>>>>> 576c3493022d827c1378e4bbee75b9e19aa4feb3
 
 # класс TestBooksCollector объединяет набор тестов, которыми мы покрываем наше приложение BooksCollector
 # обязательно указывать префикс Test
@@ -25,14 +21,14 @@ class TestBooksCollector:
 
         # проверяем, что добавилось именно две
         # словарь books_rating, который нам возвращает метод get_books_rating, имеет длину 2
-        assert len(collector.get_books_rating()) == 2
+        assert len(collector.get_books_genre()) == 2
 
     # напиши свои тесты ниже
-<<<<<<< HEAD
+
     # чтобы тесты были независимыми в каждом из них создавай отдельный экземпляр класса BooksCollector()
-=======
+
     # чтобы тесты были независимыми в каждом из них создавай отдельный экземпляр класса BooksCollector()
-   
+
     # 1. Тест для add_new_book - добавление книги
     def test_add_new_book(self):
         collector = BooksCollector()
@@ -66,7 +62,7 @@ class TestBooksCollector:
         collector.set_book_genre("Детектив 1", "Детективы")
         collector.add_new_book("Детектив 2")
         collector.set_book_genre("Детектив 2", "Детективы")
-        
+
         books = collector.get_books_with_specific_genre("Детективы")
         assert books == ["Детектив 1", "Детектив 2"]
 
@@ -77,7 +73,7 @@ class TestBooksCollector:
         collector.set_book_genre("Мультик", "Мультфильмы")
         collector.add_new_book("Ужасы")
         collector.set_book_genre("Ужасы", "Ужасы")
-        
+
         children_books = collector.get_books_for_children()
         assert "Мультик" in children_books
         assert "Ужасы" not in children_books
@@ -104,7 +100,6 @@ class TestBooksCollector:
         collector.add_new_book("Книга 2")
         collector.add_book_in_favorites("Книга 1")
         collector.add_book_in_favorites("Книга 2")
-        
+
         favorites = collector.get_list_of_favorites_books()
         assert favorites == ["Книга 1", "Книга 2"]
->>>>>>> 576c3493022d827c1378e4bbee75b9e19aa4feb3
